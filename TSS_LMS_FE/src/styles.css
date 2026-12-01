@@ -1,8 +1,21 @@
-body{
-    height: 100vh;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
     margin: 0;
     padding: 0;
+    background: #f3f8fc;
+    color: #20394c;
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
-.register-form{
+
+#root {
+    min-height: 100vh;
+}
+
+.register-form {
     height: 25vh;
 }

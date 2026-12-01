@@ -1,27 +1,66 @@
 .nav-bar {
-  height: 15vh;
+  display: flex;
+  min-height: 82px;
   margin-bottom: 0;
-  width: 102%;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 10px clamp(18px, 5vw, 64px) !important;
   background-color: #005187 !important;
 }
-.nav-bar h1{
-  color: #FFFFFF;
+
+.nav-bar h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
 }
-.flex-row{
+
+.nav-bar .flex-row {
   display: flex;
   align-items: center;
- 
 }
-.logo-image{
+
+.logo-image {
   background-image: url("../../../../public/assets/images/logo-empresa.png");
-  height: 100px;
-  width: 110px;
-  margin-top: 0;
+  height: 56px;
+  width: 64px;
+  margin-right: 10px;
   background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
-.pruebax{
-  color: #FFFFFF;
+
+.pruebax2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.pruebax2 button{
-  border-radius: 12px;
+
+.pruebax {
+  color: #fff;
+  font-weight: 600;
+}
+
+.pruebax2 button {
+  border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+  .nav-bar {
+    min-height: 70px;
+  }
+
+  .logo-image {
+    width: 48px;
+    height: 44px;
+  }
+
+  .pruebax {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

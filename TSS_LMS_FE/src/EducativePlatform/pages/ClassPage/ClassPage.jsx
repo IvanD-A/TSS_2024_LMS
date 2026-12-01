@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useState,
-} from 'react';
-
-import { useNavigate } from 'react-router-dom';
-
+import { Navigate } from 'react-router-dom';
 import { useFetch } from '../../../hooks/';
 import {
   ClassCard,
@@ -13,55 +7,57 @@ import {
 } from '../../components';
 
 export const ClassPage = () => {
+  const userId = localStorage.getItem('id_usuario');
+  const userRole = localStorage.getItem('id_rol');
+  const { content, fetchData } = useFetch(
+    userId ? `http://localhost:3001/api/users/${userId}/class` : '',
+    'GET'
+  );
+  const { data, isLoading } = content;
 
-  const [user_id,setUserId]=useState(localStorage.getItem("id_usuario"));
-  const [user_rol,setUserRol]=useState(localStorage.getItem("id_rol"));
-
-
-  const { content,fetchData}=useFetch(`http://localhost:3001/api/users/${user_id}/class`,"GET")
-  const {data,isLoading}=content;
-const Navigate= useNavigate();
-  useEffect(()=>{
-    setTimeout(function() {
-      setUserId(localStorage.getItem("id_usuario"));
-      setUserRol(localStorage.getItem("id_rol"));
-      if(localStorage.getItem('active')==='false'){Navigate('/inicio-sesion')}
-      if(localStorage.getItem("id_usuario")===null){
-        window.location.reload() 
-      }
- 
-  }, 500);
-  },[])
-  console.log('content', content);
-
+  if (!userId) {
+    return <Navigate to="/inicio-sesion" replace />;
+  }
 
   return (
     <div className="mt-3">
-      {isLoading? <>Cargando clases...</>: 
-      <>
+      {isLoading ? (
+        <>Cargando clases...</>
+      ) : (
+        <>
+          <h3>Clases:</h3>
+          <div className="mt-3 d-flex justify-content-around flex-wrap">
+            {Array.isArray(data) && data.filter((clase) => clase.archivado === 0).map((clase) => (
+              <ClassCard
+                key={clase.id_clase}
+                title={clase.nombre_clase}
+                id={clase.id_clase}
+                archivado={false}
+                reload={fetchData}
+              />
+            ))}
+            {userRole === '3' ? <CreateClassBtn /> : <JoinClassBtn />}
+          </div>
+          <hr />
 
-      <h3>Clases :</h3>
-      <div className="mt-3 d-flex justify-content-around flex-wrap">
-        {data.map((clase)=> {if(clase.archivado===0){
-            return(<ClassCard key={clase.id_clase} title={clase.nombre_clase} id={clase.id_clase} archivado={false} reload={fetchData} />)
-            }})}
-            {user_rol==="3"?<CreateClassBtn/> : <JoinClassBtn/>}
-      </div>
-      <hr />
-
-      
-{user_rol === "3" && <><h3>Clases archivadas:</h3>
-      <div className="mt-3 d-flex justify-content-around flex-wrap">
-      {data.map((clase)=> {if(clase.archivado===1){
-        return(<ClassCard key={clase.id_clase} title={clase.nombre_clase} id={clase.id_clase}  archivado={true} reload={fetchData}/>);
-        }
-      })}
-</div></>}
-
-      </> }
-
-      
+          {userRole === '3' && (
+            <>
+              <h3>Clases archivadas:</h3>
+              <div className="mt-3 d-flex justify-content-around flex-wrap">
+                {Array.isArray(data) && data.filter((clase) => clase.archivado === 1).map((clase) => (
+                  <ClassCard
+                    key={clase.id_clase}
+                    title={clase.nombre_clase}
+                    id={clase.id_clase}
+                    archivado
+                    reload={fetchData}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
     </div>
-  )
-  
-}
+  );
+};

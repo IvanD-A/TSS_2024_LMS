@@ -5,24 +5,30 @@ import styles from './PaginaPrincipal.module.css';
 
 export const PaginaPrincipal = () => {
   return (
-    <div className={`container-fluid ${styles.contenedor}`}>
-      <div className="row align-items-center justify-content-center" style={{ minHeight: '100vh' }}>
-        <div className="col-md-8 text-center">
-          <h1 className={`${styles.InicioTitulo} mt-5 mb-4`}>SimuLearn: Plataforma Educativa de Simulación de Sistemas</h1>
-          <p className={`${styles.Descripcion} mb-4`}>
-            SimuLearn  esta diseñada para facilitar el aprendizaje y la enseñanza de la materia de simulación de sistemas. Su objetivo principal es proporcionar un entorno interactivo y accesible  donde los estudiantes puedan acceder a materiales educativos.
+    <main className={styles.landing}>
+      <section className={styles.hero}>
+        <div className={styles.copy}>
+          <span className={styles.eyebrow}>Aprende haciendo</span>
+          <h1>SimuLearn</h1>
+          <h2>Explora la simulación de sistemas de forma interactiva.</h2>
+          <p>
+            Un espacio educativo para que estudiantes y docentes compartan
+            materiales, practiquen y aprendan a su propio ritmo.
           </p>
-          <img src={plataformaEducativa} alt="Plataforma Educativa" className={`img-fluid rounded ${styles.ImagenPrincipal}`} />
-          <div className={`${styles.Enlaces} mt-4`}>
-            <Link to={`/inicio-sesion`} className={`btn btn-primary ${styles.Enlace} me-2`}>
+          <div className={styles.links}>
+            <Link to="/inicio-sesion" className={styles.primaryLink}>
               Iniciar sesión
             </Link>
-            <Link to={`/registro`} className={`btn btn-secondary ${styles.Enlace}`}>
-              Registrarse
+            <Link to="/registro" className={styles.secondaryLink}>
+              Crear una cuenta
             </Link>
           </div>
         </div>
-      </div>
-    </div>
+        <div className={styles.visual}>
+          <img src={plataformaEducativa} alt="Vista de la plataforma SimuLearn" />
+          <span className={styles.visualCaption}>Aprendizaje práctico, en un solo lugar</span>
+        </div>
+      </section>
+    </main>
   );
 };
